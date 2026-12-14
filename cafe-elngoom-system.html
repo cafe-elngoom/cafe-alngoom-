@@ -17,15 +17,94 @@
       --warn: #f59e0b;
       --border: #334155;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.6;
       padding: 16px;
-      line-height: 1.5;
     }
-    .container { max-width: 1150px; margin: 0 auto; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .auth-wrapper {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .auth-sub {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .auth-msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .auth-msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid #ef4444;
+    }
+
+    .auth-msg.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid #22c55e;
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      padding: 0;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
     header {
       display: flex;
       flex-wrap: wrap;
@@ -38,188 +117,379 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-top: 6px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     select, input, button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
       background: var(--panel-2);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.95rem;
     }
-    input[type="number"] { width: 140px; }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--accent-2);
+      border-color: var(--accent-2);
+    }
+
     button {
       cursor: pointer;
-      font-weight: 600;
-      transition: opacity 0.15s ease;
+      font-weight: bold;
+      transition: 0.15s ease;
     }
-    button:hover { opacity: 0.9; }
+
+    button:hover:not(:disabled) { opacity: 0.92; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
     .btn-primary { background: var(--accent); color: #052e16; border: none; }
     .btn-info { background: var(--accent-2); color: #082f49; border: none; }
     .btn-warn { background: var(--warn); color: #451a03; border: none; }
     .btn-danger { background: var(--danger); color: #fff; border: none; }
-    .btn-ghost { background: transparent; border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: var(--text); }
 
-    .kpi-grid {
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .open-badge { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e; }
+    .closed-badge { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
+
+    .grid-summary {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
-    .kpi {
+
+    .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
     }
-    .kpi .label { color: var(--muted); font-size: 0.85rem; }
-    .kpi .val { font-size: 1.4rem; font-weight: 700; margin-top: 6px; }
-    .pos { color: var(--accent); }
-    .neg { color: var(--danger); }
 
-    .grid-2 {
+    .card .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .card .value {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .pos { color: #4ade80; }
+    .neg { color: #f87171; }
+    .info-txt { color: #38bdf8; }
+
+    .main-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: 1.1fr 1fr;
       gap: 16px;
       margin-bottom: 16px;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
     .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 10px;
     }
-    .form-row > * { flex: 1 1 130px; }
+
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .partners-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .partner-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #1e293b;
+      font-size: 14px;
+    }
+
+    .partner-line:last-child { border-bottom: none; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 14px;
     }
+
     th, td {
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
-      padding: 8px 6px;
       text-align: right;
     }
-    th { color: var(--muted); font-weight: 600; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: #334155;
-    }
-    .closed-banner {
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid var(--warn);
-      color: #fde68a;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .split-list { display: flex; flex-direction: column; gap: 8px; }
-    .split-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+
+    th {
+      color: var(--muted);
+      font-weight: bold;
       background: var(--panel-2);
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
     }
-    .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- شاشة تسجيل الدخول واستعادة كلمة السر -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <h2>نظام حسابات كافيه النجوم والملعب</h2>
+      <div id="authSubtitle" class="auth-sub">تسجيل الدخول إلى النظام السحابي</div>
+      <div id="authMsg" class="auth-msg"></div>
+
+      <!-- نموذج تسجيل الدخول -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">اسم المستخدم</label>
+          <input type="text" id="loginUser" placeholder="cafe-elngoom" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">كلمة السر</label>
+          <input type="password" id="loginPass" placeholder="أدخل كلمة السر" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">دخول</button>
+        <div class="auth-links">
+          <button type="button" id="showRecoverBtn" class="link-btn">نسيت كلمة السر؟</button>
+          <button type="button" id="showChangePassBtn" class="link-btn">تغيير كلمة السر</button>
+        </div>
+      </form>
+
+      <!-- نموذج نسيت كلمة السر / استعادة وتعيين كلمة سر جديدة -->
+      <form id="recoverForm" class="hidden">
+        <div class="form-group">
+          <label for="recUser">اسم المستخدم</label>
+          <input type="text" id="recUser" placeholder="cafe-elngoom" required />
+        </div>
+        <div class="form-group">
+          <label for="recCode">رمز استعادة النظام</label>
+          <input type="text" id="recCode" placeholder="أدخل رمز الاستعادة (ELNGOOM-2026)" required />
+        </div>
+        <div class="form-group">
+          <label for="recNewPass">كلمة السر الجديدة</label>
+          <input type="password" id="recNewPass" placeholder="كلمة سر جديدة (6 أحرف أو أرقام فأكثر)" required />
+        </div>
+        <button type="submit" class="btn-info" style="width: 100%;">استعادة وتعيين كلمة السر الجديدة</button>
+        <div class="auth-links">
+          <button type="button" id="backFromRecoverBtn" class="link-btn">العودة لتسجيل الدخول</button>
+        </div>
+      </form>
+
+      <!-- نموذج تغيير كلمة السر الحالية -->
+      <form id="changePassForm" class="hidden">
+        <div class="form-group">
+          <label for="chgUser">اسم المستخدم</label>
+          <input type="text" id="chgUser" placeholder="cafe-elngoom" required />
+        </div>
+        <div class="form-group">
+          <label for="chgOldPass">كلمة السر الحالية</label>
+          <input type="password" id="chgOldPass" required />
+        </div>
+        <div class="form-group">
+          <label for="chgNewPass">كلمة السر الجديدة</label>
+          <input type="password" id="chgNewPass" required />
+        </div>
+        <button type="submit" class="btn-warn" style="width: 100%;">حفظ كلمة السر الجديدة</button>
+        <div class="auth-links">
+          <button type="button" id="backFromChangeBtn" class="link-btn">العودة لتسجيل الدخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي بعد تسجيل الدخول -->
+  <div id="appScreen" class="container hidden">
     <header>
       <div>
         <h1>نظام حسابات كافيه النجوم والملعب</h1>
-        <div class="sub">إدارة الإيرادات اليومية، المصروفات، صافي الربح، تقفيل الشهور، وتوزيع الأرباح</div>
+        <p>متابعة الإيرادات اليومية والمصروفات وصافي الربح وتوزيع الشركاء — مزامنة سحابية مباشرة</p>
+        <div id="syncBadge" class="sync-badge">جاري الاتصال بالسحابة...</div>
       </div>
+
       <div class="controls">
-        <label for="monthSelect">الشهر:</label>
-        <select id="monthSelect"></select>
-        <button id="toggleCloseBtn" class="btn-warn" type="button">تقفيل الشهر</button>
+        <select id="monthSelect" aria-label="اختيار الشهر"></select>
+        <span id="monthStatusBadge" class="status-badge open-badge">الشهر مفتوح</span>
+        <button id="toggleCloseBtn" class="btn-warn">إغلاق الشهر</button>
+        <button id="logoutBtn" class="btn-ghost">تسجيل خروج</button>
       </div>
     </header>
 
-    <div id="closedBanner" class="closed-banner">
-      هذا الشهر مُقفَل حالياً. الإضافة والتعديل والحذف متوقفة لحماية السجل؛ يمكنك إعادة فتح الشهر من زر "إعادة فتح الشهر".
-    </div>
-
-    <section class="kpi-grid">
-      <div class="kpi">
+    <section class="grid-summary">
+      <div class="card">
         <div class="label">إيراد الكافيه</div>
-        <div id="kpiCafe" class="val">0</div>
+        <div id="cafeTotal" class="value pos">0</div>
       </div>
-      <div class="kpi">
+      <div class="card">
         <div class="label">إيراد الملعب</div>
-        <div id="kpiPitch" class="val">0</div>
+        <div id="pitchTotal" class="value pos">0</div>
       </div>
-      <div class="kpi">
-        <div class="label">إيرادات أخرى (بلياردو / إضافات)</div>
-        <div id="kpiOther" class="val">0</div>
+      <div class="card">
+        <div class="label">إيرادات أخرى (ترابيزو / إضافات)</div>
+        <div id="otherTotal" class="value info-txt">0</div>
       </div>
-      <div class="kpi">
+      <div class="card">
         <div class="label">إجمالي المصروفات</div>
-        <div id="kpiExpense" class="val neg">0</div>
+        <div id="expenseTotal" class="value neg">0</div>
       </div>
-      <div class="kpi">
+      <div class="card">
         <div class="label">صافي الربح</div>
-        <div id="kpiNet" class="val pos">0</div>
+        <div id="netTotal" class="value">0</div>
       </div>
     </section>
 
-    <section class="grid-2">
-      <div class="card">
+    <div class="main-grid">
+      <section class="card">
         <h2>تسجيل حركة يومية</h2>
-        <form id="entryForm">
+        <form id="txForm">
           <div class="form-row">
-            <input id="entryDate" type="date" required />
-            <select id="entryType">
-              <option value="revenue_cafe">إيراد كافيه</option>
-              <option value="revenue_pitch">إيراد ملعب خماسية</option>
-              <option value="revenue_other">إيراد آخر (بلياردو / خدمات)</option>
-              <option value="expense">مصروف</option>
-            </select>
+            <div class="form-group">
+              <label for="txDate">التاريخ</label>
+              <input type="date" id="txDate" required />
+            </div>
+            <div class="form-group">
+              <label for="txType">النوع</label>
+              <select id="txType">
+                <option value="cafe">إيراد كافيه</option>
+                <option value="pitch">إيراد ملعب</option>
+                <option value="other">إيراد آخر (ترابيزو / إضافات)</option>
+                <option value="expense">مصروف</option>
+              </select>
+            </div>
           </div>
-          <div class="form-row">
-            <input id="entryAmount" type="number" step="1" min="0" placeholder="المبلغ (رقم صحيح)" required />
-            <input id="entryNote" type="text" placeholder="بيان أو ملاحظة (مثال: وردية مسائية / صيانة)" />
-          </div>
-          <button class="btn-primary" type="submit">حفظ الحركة</button>
-        </form>
-      </div>
 
-      <div class="card">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txAmount">المبلغ (رقم صحيح)</label>
+              <input type="number" id="txAmount" step="1" min="1" placeholder="مثال: 1500" required />
+            </div>
+            <div class="form-group">
+              <label for="txNote">البيان أو الملاحظة</label>
+              <input type="text" id="txNote" placeholder="مثال: وردية مسائية / حجز ساعة" />
+            </div>
+          </div>
+
+          <button type="submit" id="addTxBtn" class="btn-primary" style="width: 100%;">حفظ الحركة</button>
+        </form>
+      </section>
+
+      <section class="card">
         <h2>توزيع صافي الربح للشهر المحدد</h2>
         <div class="form-row">
-          <input id="partnerAName" type="text" placeholder="اسم الطرف الأول" />
-          <input id="partnerAShare" type="number" step="1" min="0" max="100" placeholder="نسبة %" />
+          <div class="form-group">
+            <label for="p1Share">نسبة الشريك 1 (%)</label>
+            <input type="number" id="p1Share" step="1" min="0" max="100" value="50" />
+          </div>
+          <div class="form-group">
+            <label for="p2Share">نسبة الشريك 2 (%)</label>
+            <input type="number" id="p2Share" step="1" min="0" max="100" value="50" />
+          </div>
         </div>
-        <div class="form-row">
-          <input id="partnerBName" type="text" placeholder="اسم الطرف الثاني" />
-          <input id="partnerBShare" type="number" step="1" min="0" max="100" placeholder="نسبة %" />
-        </div>
-        <div class="form-row">
-          <button id="saveSplitsBtn" class="btn-info" type="button">حفظ النسب</button>
-        </div>
-        <div id="splitsOutput" class="split-list"></div>
-      </div>
-    </section>
+        <button type="button" id="saveSharesBtn" class="btn-info" style="width: 100%;">حفظ النسب</button>
 
-    <section class="card">
+        <div class="partners-box">
+          <div class="partner-line">
+            <span id="p1Label">الشريك 1 (50%)</span>
+            <strong id="p1Amount">0</strong>
+          </div>
+          <div class="partner-line">
+            <span id="p2Label">الشريك 2 (50%)</span>
+            <strong id="p2Amount">0</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="table-wrap">
       <h2>سجل حركات الشهر</h2>
       <table>
         <thead>
@@ -231,288 +501,168 @@
             <th>إجراء</th>
           </tr>
         </thead>
-        <tbody id="entriesBody"></tbody>
+        <tbody id="txTableBody"></tbody>
       </table>
 
       <div class="footer-actions">
-        <button id="exportJsonBtn" class="btn-ghost" type="button">تصدير نسخة احتياطية (JSON)</button>
-        <label class="btn-ghost" style="cursor:pointer; padding:8px 12px; border-radius:8px;">
+        <button type="button" id="exportBtn" class="btn-ghost">تصدير نسخة احتياطية (JSON)</button>
+        <label class="btn-ghost" style="padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer;">
           استيراد نسخة احتياطية
-          <input id="importJsonInput" type="file" accept="application/json" style="display:none;" />
+          <input type="file" id="importFile" accept=".json" style="display: none;" />
         </label>
-        <button id="resetAllBtn" class="btn-danger" type="button">مسح جميع بيانات النظام</button>
+        <button type="button" id="resetAllBtn" class="btn-danger">مسح جميع بيانات النظام</button>
       </div>
     </section>
   </div>
 
   <script>
+    const DB_BASE_URL = "https://cafe-elngoom-default-rtdb.firebaseio.com";
+    const CLOUD_NODE = "/cafe_elngoom_accounting.json";
+    const LOCAL_STORAGE_KEY = "cafe_elngoom_accounting_v1";
+    const SESSION_KEY = "cafe_elngoom_session_v1";
+
+    const DEFAULT_USER = "cafe-elngoom";
+    const DEFAULT_PASS = "123456";
+    const RECOVERY_CODE = "ELNGOOM-2026";
+
     const MONTHS = [
-      "2026-12",
-      "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06",
-      "2027-07", "2027-08", "2027-09", "2027-10", "2027-11", "2027-12"
+      { key: "2026-12", label: "ديسمبر 2026", defaultDate: "2026-12-15" },
+      { key: "2027-01", label: "يناير 2027", defaultDate: "2027-01-01" },
+      { key: "2027-02", label: "فبراير 2027", defaultDate: "2027-02-01" },
+      { key: "2027-03", label: "مارس 2027", defaultDate: "2027-03-01" },
+      { key: "2027-04", label: "أبريل 2027", defaultDate: "2027-04-01" },
+      { key: "2027-05", label: "مايو 2027", defaultDate: "2027-05-01" },
+      { key: "2027-06", label: "يونيو 2027", defaultDate: "2027-06-01" },
+      { key: "2027-07", label: "يوليو 2027", defaultDate: "2027-07-01" },
+      { key: "2027-08", label: "أغسطس 2027", defaultDate: "2027-08-01" },
+      { key: "2027-09", label: "سبتمبر 2027", defaultDate: "2027-09-01" },
+      { key: "2027-10", label: "أكتوبر 2027", defaultDate: "2027-10-01" },
+      { key: "2027-11", label: "نوفمبر 2027", defaultDate: "2027-11-01" },
+      { key: "2027-12", label: "ديسمبر 2027", defaultDate: "2027-12-01" }
     ];
-    const MONTH_LABELS = {
-      "2026-12": "ديسمبر 2026",
-      "2027-01": "يناير 2027", "2027-02": "فبراير 2027", "2027-03": "مارس 2027",
-      "2027-04": "أبريل 2027", "2027-05": "مايو 2027", "2027-06": "يونيو 2027",
-      "2027-07": "يوليو 2027", "2027-08": "أغسطس 2027", "2027-09": "سبتمبر 2027",
-      "2027-10": "أكتوبر 2027", "2027-11": "نوفمبر 2027", "2027-12": "ديسمبر 2027"
-    };
+
     const TYPE_LABELS = {
-      revenue_cafe: "إيراد كافيه",
-      revenue_pitch: "إيراد ملعب",
-      revenue_other: "إيراد آخر",
+      cafe: "إيراد كافيه",
+      pitch: "إيراد ملعب",
+      other: "إيراد آخر",
       expense: "مصروف"
     };
-    const STORAGE_KEY = "cafe_elngoom_accounting_v1";
 
-    function defaultState() {
-      const months = {};
-      MONTHS.forEach(m => {
-        months[m] = {
-          closed: false,
-          entries: [],
-          splits: [
-            { name: "الشريك 1", pct: 50 },
-            { name: "الشريك 2", pct: 50 }
-          ]
-        };
-      });
-      return { currentMonth: "2026-12", months };
+    async function sha256Hex(plainText) {
+      const data = new TextEncoder().encode(String(plainText));
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
     }
 
-    let state = loadState();
+    function createDefaultState() {
+      const monthsData = {};
+      for (const m of MONTHS) {
+        monthsData[m.key] = {
+          closed: false,
+          p1Share: 50,
+          p2Share: 50,
+          transactions: []
+        };
+      }
+      return {
+        auth: {
+          username: DEFAULT_USER,
+          passwordHash: null,
+          recoveryCode: RECOVERY_CODE
+        },
+        activeMonth: "2026-12",
+        months: monthsData
+      };
+    }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        const base = defaultState();
-        base.currentMonth = MONTHS.includes(parsed.currentMonth) ? parsed.currentMonth : "2026-12";
-        MONTHS.forEach(m => {
-          if (parsed.months && parsed.months[m]) {
-            base.months[m] = {
-              closed: Boolean(parsed.months[m].closed),
-              entries: Array.isArray(parsed.months[m].entries) ? parsed.months[m].entries : [],
-              splits: Array.isArray(parsed.months[m].splits) && parsed.months[m].splits.length >= 2
-                ? parsed.months[m].splits
-                : base.months[m].splits
+    function normalizeState(raw) {
+      const base = createDefaultState();
+      if (!raw || typeof raw !== "object") return base;
+
+      if (raw.auth && typeof raw.auth === "object") {
+        base.auth.username = String(raw.auth.username || DEFAULT_USER).trim() || DEFAULT_USER;
+        base.auth.passwordHash = raw.auth.passwordHash || null;
+        base.auth.recoveryCode = String(raw.auth.recoveryCode || RECOVERY_CODE).trim() || RECOVERY_CODE;
+      }
+
+      if (raw.activeMonth && base.months[raw.activeMonth]) {
+        base.activeMonth = raw.activeMonth;
+      }
+
+      if (raw.months && typeof raw.months === "object") {
+        for (const m of MONTHS) {
+          const item = raw.months[m.key];
+          if (item && typeof item === "object") {
+            const p1 = Number.isFinite(Number(item.p1Share)) ? Math.round(Number(item.p1Share)) : 50;
+            const p2 = Number.isFinite(Number(item.p2Share)) ? Math.round(Number(item.p2Share)) : (100 - p1);
+            base.months[m.key] = {
+              closed: Boolean(item.closed),
+              p1Share: p1,
+              p2Share: p2,
+              transactions: Array.isArray(item.transactions) ? item.transactions : []
             };
           }
-        });
-        return base;
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function fmt(num) {
-      return Math.round(Number(num) || 0).toLocaleString("en-US");
-    }
-
-    const monthSelect = document.getElementById("monthSelect");
-    const closedBanner = document.getElementById("closedBanner");
-    const toggleCloseBtn = document.getElementById("toggleCloseBtn");
-    const entryForm = document.getElementById("entryForm");
-    const entryDate = document.getElementById("entryDate");
-    const entryType = document.getElementById("entryType");
-    const entryAmount = document.getElementById("entryAmount");
-    const entryNote = document.getElementById("entryNote");
-    const entriesBody = document.getElementById("entriesBody");
-
-    function initMonthSelect() {
-      monthSelect.innerHTML = "";
-      MONTHS.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m;
-        opt.textContent = MONTH_LABELS[m] || m;
-        monthSelect.appendChild(opt);
-      });
-      monthSelect.value = state.currentMonth;
-    }
-
-    function syncDefaultDate() {
-      const m = state.currentMonth;
-      const today = new Date().toISOString().slice(0, 10);
-      entryDate.value = today.startsWith(m) ? today : `${m}-01`;
-    }
-
-    function render() {
-      const m = state.currentMonth;
-      const monthData = state.months[m];
-      const isClosed = monthData.closed;
-
-      closedBanner.style.display = isClosed ? "block" : "none";
-      toggleCloseBtn.textContent = isClosed ? "إعادة فتح الشهر" : "تقفيل الشهر";
-
-      Array.from(entryForm.elements).forEach(el => {
-        if (el.type !== "submit") el.disabled = isClosed;
-      });
-      entryForm.querySelector('button[type="submit"]').disabled = isClosed;
-
-      let cafe = 0, pitch = 0, other = 0, expense = 0;
-      monthData.entries.forEach(item => {
-        const amt = Math.round(Number(item.amount) || 0);
-        if (item.type === "revenue_cafe") cafe += amt;
-        else if (item.type === "revenue_pitch") pitch += amt;
-        else if (item.type === "revenue_other") other += amt;
-        else if (item.type === "expense") expense += amt;
-      });
-
-      const net = (cafe + pitch + other) - expense;
-      document.getElementById("kpiCafe").textContent = fmt(cafe);
-      document.getElementById("kpiPitch").textContent = fmt(pitch);
-      document.getElementById("kpiOther").textContent = fmt(other);
-      document.getElementById("kpiExpense").textContent = fmt(expense);
-      const kpiNet = document.getElementById("kpiNet");
-      kpiNet.textContent = fmt(net);
-      kpiNet.className = "val " + (net >= 0 ? "pos" : "neg");
-
-      const s0 = monthData.splits[0] || { name: "الشريك 1", pct: 50 };
-      const s1 = monthData.splits[1] || { name: "الشريك 2", pct: 50 };
-      document.getElementById("partnerAName").value = s0.name;
-      document.getElementById("partnerAShare").value = Math.round(s0.pct);
-      document.getElementById("partnerBName").value = s1.name;
-      document.getElementById("partnerBShare").value = Math.round(s1.pct);
-
-      const splitsOutput = document.getElementById("splitsOutput");
-      splitsOutput.innerHTML = "";
-      [s0, s1].forEach(sp => {
-        const shareAmt = Math.round((net * (Number(sp.pct) || 0)) / 100);
-        const div = document.createElement("div");
-        div.className = "split-item";
-        div.innerHTML = `<span><strong>${escapeHtml(sp.name)}</strong> (${Math.round(sp.pct)}%)</span><span>${fmt(shareAmt)}</span>`;
-        splitsOutput.appendChild(div);
-      });
-
-      entriesBody.innerHTML = "";
-      if (monthData.entries.length === 0) {
-        entriesBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">لا توجد حركات مسجلة في هذا الشهر بعد</td></tr>`;
-      } else {
-        monthData.entries.forEach((item, idx) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${escapeHtml(item.date)}</td>
-            <td><span class="badge">${TYPE_LABELS[item.type] || item.type}</span></td>
-            <td>${escapeHtml(item.note || "-")}</td>
-            <td>${fmt(item.amount)}</td>
-            <td><button type="button" class="btn-danger" data-idx="${idx}" ${isClosed ? "disabled" : ""}>حذف</button></td>
-          `;
-          entriesBody.appendChild(tr);
-        });
-      }
-
-      saveState();
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    monthSelect.addEventListener("change", () => {
-      state.currentMonth = monthSelect.value;
-      syncDefaultDate();
-      render();
-    });
-
-    toggleCloseBtn.addEventListener("click", () => {
-      const m = state.currentMonth;
-      state.months[m].closed = !state.months[m].closed;
-      render();
-    });
-
-    entryForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const m = state.currentMonth;
-      if (state.months[m].closed) return;
-      const amt = Math.round(Number(entryAmount.value) || 0);
-      if (amt < 0) return;
-      state.months[m].entries.push({
-        date: entryDate.value,
-        type: entryType.value,
-        amount: amt,
-        note: entryNote.value.trim()
-      });
-      entryAmount.value = "";
-      entryNote.value = "";
-      render();
-    });
-
-    entriesBody.addEventListener("click", e => {
-      const btn = e.target.closest("button[data-idx]");
-      if (!btn) return;
-      const m = state.currentMonth;
-      if (state.months[m].closed) return;
-      const idx = Number(btn.dataset.idx);
-      state.months[m].entries.splice(idx, 1);
-      render();
-    });
-
-    document.getElementById("saveSplitsBtn").addEventListener("click", () => {
-      const m = state.currentMonth;
-      if (state.months[m].closed) return;
-      const aName = document.getElementById("partnerAName").value.trim() || "الشريك 1";
-      const bName = document.getElementById("partnerBName").value.trim() || "الشريك 2";
-      const aPct = Math.round(Number(document.getElementById("partnerAShare").value) || 0);
-      const bPct = Math.round(Number(document.getElementById("partnerBShare").value) || 0);
-      state.months[m].splits = [
-        { name: aName, pct: aPct },
-        { name: bName, pct: bPct }
-      ];
-      render();
-    });
-
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `cafe-elngoom-backup-${state.currentMonth}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("importJsonInput").addEventListener("change", e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          if (imported && imported.months) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
-            state = loadState();
-            initMonthSelect();
-            syncDefaultDate();
-            render();
-          }
-        } catch {
-          alert("تعذر قراءة ملف النسخة الاحتياطية.");
         }
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (confirm("هل أنت متأكد من مسح جميع بيانات النظام من المتصفح؟")) {
-        localStorage.removeItem(STORAGE_KEY);
-        state = defaultState();
-        initMonthSelect();
-        syncDefaultDate();
-        render();
       }
-    });
+      return base;
+    }
 
-    initMonthSelect();
-    syncDefaultDate();
-    render();
-  </script>
-</body>
-</html>
+    async function ensureAuthInitialized(s) {
+      if (!s.auth.passwordHash) {
+        s.auth.passwordHash = await sha256Hex(DEFAULT_PASS);
+      }
+      if (!s.auth.recoveryCode) {
+        s.auth.recoveryCode = RECOVERY_CODE;
+      }
+      if (!s.auth.username) {
+        s.auth.username = DEFAULT_USER;
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return normalizeState(JSON.parse(raw));
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveLocalState(s) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(s));
+    }
+
+    function setSyncStatus(text, mode = "ok") {
+      const badge = document.getElementById("syncBadge");
+      if (!badge) return;
+      badge.textContent = text;
+      if (mode === "ok") {
+        badge.style.background = "rgba(34, 197, 94, 0.14)";
+        badge.style.color = "#4ade80";
+        badge.style.borderColor = "rgba(34, 197, 94, 0.35)";
+      } else if (mode === "warn") {
+        badge.style.background = "rgba(245, 158, 11, 0.14)";
+        badge.style.color = "#fbbf24";
+        badge.style.borderColor = "rgba(245, 158, 11, 0.35)";
+      } else {
+        badge.style.background = "rgba(239, 68, 68, 0.14)";
+        badge.style.color = "#f87171";
+        badge.style.borderColor = "rgba(239, 68, 68, 0.35)";
+      }
+    }
+
+    async function pushToCloud(s) {
+      setSyncStatus("جاري الحفظ في السحابة...", "warn");
+      try {
+        const res = await fetch(`${DB_BASE_URL}${CLOUD_NODE}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(s)
+        });
+        if (!res.ok) throw new Error("Cloud write failed");
+        setSyncStatus("متصل بالسحابة — تم الحفظ والمزامنة", "ok");
+      } catch {
+        setSyncStatus("تعذر الوصول للسحابة — محفوظ محلياً مؤقتاً", "err");
